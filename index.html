@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nourin Mahmoda Dina | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+        .nav-link { position: relative; }
+        .nav-link:after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+            background-color: #3b82f6; transition: width 0.3s ease;
+        }
+        .nav-link:hover:after { width: 100%; }
+        .project-card { transition: all 0.4s ease; }
+        .project-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15); }
+        .modal { animation: modalPop 0.3s ease forwards; }
+        @keyframes modalPop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h2 class="text-3xl font-bold">Nourin <span class="text-blue-600">Dina</span></h2>
+            <ul class="hidden md:flex items-center gap-10 text-lg font-medium">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button onclick="downloadResume()" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-semibold flex items-center gap-2 transition">
+                <i class="fas fa-download"></i> Download CV
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-28">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <h2 class="text-2xl font-light">Hi, I am</h2>
+                <h1 class="text-6xl md:text-7xl font-bold leading-tight">Nourin Mahmoda Dina</h1>
+                <p class="text-3xl text-blue-100">Aspiring Full Stack Developer</p>
+                <p class="text-lg max-w-lg text-slate-200">
+                    3rd year Computer Science & Engineering student at Jahangirnagar University.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="downloadResume()" 
+                            class="bg-white text-blue-700 hover:bg-slate-100 px-8 py-4 rounded-2xl font-semibold flex items-center gap-3">
+                        <i class="fas fa-download"></i> Download CV
+                    </button>
+                    <a href="#contact" 
+                       class="border-2 border-white hover:bg-white/10 px-8 py-4 rounded-2xl font-semibold flex items-center gap-3">
+                        <i class="fas fa-envelope"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <img src="images/nmd.png" 
+                     alt="Nourin Mahmoda Dina" 
+                     class="rounded-3xl shadow-2xl w-full max-w-md object-cover border-8 border-white/30">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="space-y-6 text-lg leading-relaxed text-slate-700">
+                    <p>
+                        I am a 3rd-year Computer Science & Engineering student at Jahangirnagar University. 
+                        My programming journey began in my first year when I discovered the power of web development. 
+                        Since then, I have been passionately learning and building projects using modern technologies.
+                    </p>
+                    <p>
+                        I enjoy full-stack development — creating both beautiful frontends and robust backends. 
+                        I love turning ideas into functional applications that can solve real problems.
+                    </p>
+                    <p>
+                        Apart from coding, I enjoy reading books, listening to music, and spending time with friends and family. 
+                        I believe in consistent learning, hard work, and maintaining a positive mindset.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-10 rounded-3xl">
+                    <h3 class="font-semibold text-2xl mb-6">Interests & Personality</h3>
+                    <ul class="space-y-4 text-slate-700">
+                        <li class="flex items-start gap-3"><span class="text-blue-600 mt-1">→</span> Quick learner and enthusiastic problem solver</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-600 mt-1">→</span> Passionate about web technologies</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-600 mt-1">→</span> Book lover & music enthusiast</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-600 mt-1">→</span> Team player with good communication skills</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24 bg-slate-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16">My Skills</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-sm">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-laptop-code text-blue-600"></i> Frontend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">HTML5 & CSS3</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">JavaScript</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">React.js</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">Tailwind CSS</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">DaisyUI</span>
+                    </div>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-server text-emerald-600"></i> Backend & Database</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">Node.js</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">Express.js</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">MongoDB</span>
+                    </div>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-tools text-amber-600"></i> Tools & Others</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">Git & GitHub</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">VS Code</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">Postman</span>
+                        <span class="px-5 py-2 bg-slate-100 rounded-full text-sm font-medium">React-Toastify</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16">Education</h2>
+            <div class="max-w-2xl mx-auto bg-slate-50 p-10 rounded-3xl">
+                <h3 class="text-2xl font-semibold">B.Sc. in Computer Science & Engineering (CSE)</h3>
+                <p class="text-blue-600 mt-2">Jahangirnagar University • 2023 - Present (3rd Year)</p>
+                <p class="mt-6 text-slate-600">
+                    Currently in my 3rd year of undergraduate studies. Learning core computer science concepts including Data Structures, Algorithms, Web Development, Database Systems, and Software Engineering.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-24 bg-slate-100">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16">Experience</h2>
+            <div class="max-w-3xl mx-auto bg-white p-10 rounded-3xl shadow-sm text-center">
+                <p class="text-xl text-slate-600">
+                    Actively working on academic and personal projects to gain practical experience in web development. 
+                    Looking for internship opportunities to apply my skills in a professional environment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-4">My Projects</h2>
+            <p class="text-center text-slate-600 mb-16">Here are some of my recent works</p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Project 1 -->
+                <div class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden">
+                                       <div class="p-8">
+                        <h3 class="font-semibold text-2xl mb-3">KeenKeeper</h3>
+                        <p class="text-slate-600 line-clamp-3 mb-6">A modern relationship management web app to track and nurture personal & professional connections.</p>
+                        <button onclick="showProjectModal(1)" class="text-blue-600 font-semibold flex items-center gap-2 hover:gap-3 transition">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden">
+                       <div class="p-8">
+                        <h3 class="font-semibold text-2xl mb-3">A-6 Digital Tools</h3>
+                        <p class="text-slate-600 line-clamp-3 mb-6">A modern digital tools buying website with cart functionality and smooth user experience.</p>
+                        <button onclick="showProjectModal(2)" class="text-blue-600 font-semibold flex items-center gap-2 hover:gap-3 transition">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden">
+                     <div class="p-8">
+                        <h3 class="font-semibold text-2xl mb-3">TaskFlow</h3>
+                        <p class="text-slate-600 line-clamp-3 mb-6">A clean and efficient task management application to organize daily tasks and track progress.</p>
+                        <button onclick="showProjectModal(3)" class="text-blue-600 font-semibold flex items-center gap-2 hover:gap-3 transition">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+        <div class="modal bg-white rounded-3xl max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="modalTitle" class="text-3xl font-bold"></h2>
+                    <button onclick="closeModal()" class="text-3xl text-slate-400 hover:text-slate-600">×</button>
+                </div>
+                
+                <img id="modalImage" class="w-full rounded-2xl mb-8" alt="">
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-3">Technology Stack</h3>
+                        <p id="modalTech" class="text-slate-600"></p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-3">Links</h3>
+                        <div class="flex gap-6">
+                            <a id="liveLink" href="#" target="_blank" class="text-blue-600 hover:underline">Live Demo →</a>
+                            <a id="githubLink" href="#" target="_blank" class="text-blue-600 hover:underline">GitHub →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="font-semibold text-lg mb-3">Description</h3>
+                    <p id="modalDesc" class="text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="font-semibold text-lg mb-3">Challenges Faced</h3>
+                    <p id="modalChallenges" class="text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg mb-3">Future Improvements</h3>
+                    <p id="modalImprovements" class="text-slate-600 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-slate-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-8">Get In Touch</h2>
+            <p class="text-xl text-slate-600 mb-12">I'm always excited to connect and discuss opportunities.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="nmdina28@gmail.com" class="bg-white p-10 rounded-3xl hover:shadow-lg transition">
+                    <i class="fas fa-envelope text-5xl text-blue-600 mb-4"></i>
+                    <p class="font-medium">Email</p>
+                    <p class="text-slate-600">nmdina28@gmail.com</p>
+                </a>
+                <a href="tel:+8801787382381" class="bg-white p-10 rounded-3xl hover:shadow-lg transition">
+                    <i class="fas fa-phone text-5xl text-blue-600 mb-4"></i>
+                    <p class="font-medium">Phone</p>
+                    <p class="text-slate-600">+880 1787382381</p>
+                </a>
+                <a href="https://wa.me/8801787382381" target="_blank" class="bg-white p-10 rounded-3xl hover:shadow-lg transition">
+                    <i class="fab fa-whatsapp text-5xl text-green-600 mb-4"></i>
+                    <p class="font-medium">WhatsApp</p>
+                    <p class="text-slate-600">Message me</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>&copy; 2026 Nourin Mahmoda Dina. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        function downloadResume() {
+            const link = document.createElement('a');
+            link.href = "Nourin-Mahmoda-Dina-CV.pdf";   // Change this to your actual CV file name
+            link.download = "images/NMD_CV.pdf.pdf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Projects Data
+        const projects = {
+            1: {
+                title: "KeenKeeper",
+                image: "https://via.placeholder.com/800x450/6366f1/ffffff?text=KeenKeeper",
+                tech: "React.js, Tailwind CSS, React Router DOM, Node.js, Express.js",
+                desc: "KeenKeeper is a modern relationship management web app that helps users track and nurture their personal and professional connections.",
+                live: "https://web-course-assignment7.vercel.app/",
+                github: "https://github.com/NourinDina395/web-course-assignment7",
+                challenges: "Implementing smart reminder logic based on last contact date and creating an intuitive timeline view for interactions.",
+                improvements: "Add email/SMS integration, dark mode, and relationship health analytics."
+            },
+            2: {
+                title: "A-6 Digital Tools",
+                image: "https://via.placeholder.com/800x450/8b5cf6/ffffff?text=A-6+Digital+Tools",
+                tech: "React.js, Tailwind CSS, DaisyUI, React-Toastify, JSON",
+                desc: "A modern digital tools buying website featuring product browsing, cart management, toast notifications, and smooth toggling between Products and Cart sections.",
+                live: "https://digital-tool-by-nmd.netlify.app/",
+                github: "https://github.com/NourinDina395/web-course-assignment6",
+                challenges: "Managing cart state efficiently, implementing dynamic toggling between product and cart view, and integrating React-Toastify for user feedback.",
+                improvements: "Add user authentication, payment gateway integration, search and filter functionality, and wishlist feature."
+            },
+            3: {
+                title: "TaskFlow",
+                image: "https://via.placeholder.com/800x450/14b8a6/ffffff?text=TaskFlow",
+                tech: "React.js, Tailwind CSS, Node.js, Express.js, MongoDB",
+                desc: "TaskFlow is a clean and efficient task management application that helps users organize daily tasks, set priorities, deadlines, and track progress effectively.",
+                live: "https://github-issue-tracker-by-nmd.netlify.app/",
+                github: "https://github.com/NourinDina395/web-course-assignment5",
+                challenges: "Implementing drag and drop functionality, real-time task status updates, and priority-based sorting system.",
+                improvements: "Add team collaboration feature, calendar integration, and dark mode support."
+            }
+        };
+
+        function showProjectModal(id) {
+            const project = projects[id];
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalTech').textContent = project.tech;
+            document.getElementById('modalDesc').textContent = project.desc;
+            document.getElementById('liveLink').href = project.live;
+            document.getElementById('githubLink').href = project.github;
+            document.getElementById('modalChallenges').textContent = project.challenges;
+            document.getElementById('modalImprovements').textContent = project.improvements;
+            
+            document.getElementById('projectModal').classList.remove('hidden');
+            document.getElementById('projectModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
